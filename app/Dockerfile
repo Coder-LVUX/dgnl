@@ -3,10 +3,9 @@ WORKDIR /app
 COPY . .
 RUN sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew --no-daemon bootJar
 
-FROM eclipse-temurin:17-jre-alpine
+FROM bellsoft/liberica-runtime-container:jre-17-slim-musl
 WORKDIR /app
-RUN addgroup -S shoplite && adduser -S -G shoplite shoplite
 COPY --from=build /app/build/libs/shoplite.jar ./shoplite.jar
-USER shoplite
+USER 10001:10001
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "shoplite.jar"]
